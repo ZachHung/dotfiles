@@ -15,6 +15,17 @@ Personal dotfiles for a WSL2/Ubuntu environment, managed with [GNU Stow](https:/
 | [fzf](https://github.com/junegunn/fzf) | Fuzzy finder |
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | Smarter `cd` |
 | [vivid](https://github.com/sharkdp/vivid) | `LS_COLORS` generator |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | `grep` replacement |
+| [gh](https://cli.github.com) | GitHub CLI, also git's GitHub credential helper |
+| [fnm](https://github.com/Schniz/fnm) | Node version manager |
+| [pnpm](https://pnpm.io) / [bun](https://bun.sh) | JS package managers / runtime |
+| [fastfetch](https://github.com/fastfetch-cli/fastfetch) | System info |
+
+## Layout notes
+
+- **Adding a tool's config dir:** `.config/` is an allowlist in `.gitignore`. Add `!/.config/<dir>/` or git ignores it.
+- **Adding a tool's bin dir to PATH:** add it to `.config/shell/paths`; bash and fish both read it.
+- **Fish colours:** `.config/fish/themes/nord.theme`.
 
 ## Quick start
 
