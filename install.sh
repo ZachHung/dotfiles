@@ -86,7 +86,7 @@ fi
 
 # pnpm
 if ! need pnpm; then
-    curl -fsSL https://get.pnpm.io/install.sh | sh -
+    curl -fsSL https://get.pnpm.io/install.sh | PNPM_NO_MODIFY_PATH=1 sh -  # PATH comes from .config/shell/paths
 fi
 
 # bun

@@ -3,5 +3,4 @@
 # fnm is not here: it needs `fnm env`, see fish/conf.d/fnm.fish and .bashrc.
 .local/bin
 .pnpm/bin
-.pnpm
 .bun/bin
