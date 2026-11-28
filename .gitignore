@@ -16,6 +16,7 @@ desktop.ini
 !/.config/github-copilot/
 !/.config/htop/
 !/.config/ranger/
+!/.config/shell/
 
 # Fisher-managed plugin files: restored by `fisher update` from fish_plugins
 .config/fish/functions/

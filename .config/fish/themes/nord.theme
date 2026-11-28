@@ -1,0 +1,24 @@
+# name: 'Nord'
+# Loaded by config.fish via `fish_config theme choose nord`
+fish_color_error 81a1c1
+fish_color_autosuggestion 6B7280
+fish_color_command 81a1c1
+fish_color_quote a3be8c
+fish_color_comment a3be8c
+fish_color_valid_path --underline
+fish_color_param 88c0d0
+fish_color_cancel bf616a
+fish_color_end 81a1c1
+fish_color_escape 3b4252
+fish_color_history_current d08770
+fish_color_match bf616a
+fish_color_normal eceff4
+fish_color_operator b48ead
+fish_color_redirection 5e81ac
+fish_color_search_match 81a1c1
+fish_color_selection white --bold --background=brblack
+fish_color_status red
+fish_pager_color_completion 81a1c1
+fish_pager_color_description yellow
+fish_pager_color_prefix white --bold --underline
+fish_pager_color_progress brwhite --background=cyan

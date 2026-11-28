@@ -1,34 +1,11 @@
 # PATH: outside is-interactive so `fish -c` and scripts see it too (fish_add_path skips duplicates)
 set -gx PNPM_HOME "$HOME/.pnpm"
-set -gx BUN_INSTALL "$HOME/.bun"
-fish_add_path --global $PNPM_HOME $BUN_INSTALL/bin
+fish_add_path --global $HOME/(string match -rv '^\s*(#|$)' < $HOME/.config/shell/paths)
 
 if status is-interactive
     # Commands to run in interactive sessions can go here
 
-    # Color scheme
-    set fish_color_error 81a1c1 # #81a1c1 default color when typing suggestion
-    set fish_color_autosuggestion 6B7280 # #6B7280 suggestion
-    set fish_color_command 81a1c1 # #81a1c1 binary command
-    set fish_color_quote a3be8c # #a3be8c text color inside the quote
-    set fish_color_comment a3be8c # #a3be8c comment color
-    set fish_color_valid_path --underline # attribute for a valid path
-    set fish_color_param 88c0d0 # #88c0d0 paremeter color such `--version`
-    set fish_color_cancel bf616a # #bf616a
-    set fish_color_end 81a1c1 # #81a1c1
-    set fish_color_escape 3b4252 # #3b4252 
-    set fish_color_history_current d08770 # #d08770
-    set fish_color_match bf616a # #bf616a
-    set fish_color_normal eceff4 # #eceff4
-    set fish_color_operator b48ead # #b48ead
-    set fish_color_redirection 5e81ac # #5e81ac
-    set fish_color_search_match 81a1c1 # #81a1c1
-    set fish_color_selection white --bold '--background=brblack'
-    set fish_color_status red
-    set fish_pager_color_completion 81a1c1 # #81a1c1
-    set fish_pager_color_description yellow
-    set fish_pager_color_prefix white --bold --underline
-    set fish_pager_color_progress brwhite '--background=cyan'
+    fish_config theme choose nord # themes/nord.theme
 
     string match -q "$TERM_PROGRAM" vscode
     and . (code --locate-shell-integration-path fish)
