@@ -1,3 +1,8 @@
+# PATH: outside is-interactive so `fish -c` and scripts see it too (fish_add_path skips duplicates)
+set -gx PNPM_HOME "$HOME/.pnpm"
+set -gx BUN_INSTALL "$HOME/.bun"
+fish_add_path --global $PNPM_HOME $BUN_INSTALL/bin
+
 if status is-interactive
     # Commands to run in interactive sessions can go here
 
@@ -28,7 +33,7 @@ if status is-interactive
     string match -q "$TERM_PROGRAM" vscode
     and . (code --locate-shell-integration-path fish)
 
-    set -U fish_greeting ""
+    set -g fish_greeting ""
 
 
     # fzf default options
@@ -66,11 +71,4 @@ if status is-interactive
     # fzf.fish
     fzf_configure_bindings --directory=\cf --variables=\e\cv
     set fzf_diff_highlighter delta
-
-    # pnpm
-    set -gx PNPM_HOME "$HOME/.pnpm"
-    if not string match -q -- $PNPM_HOME $PATH
-        set -gx PATH "$PNPM_HOME" $PATH
-    end
-    # pnpm end
 end
