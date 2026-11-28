@@ -25,6 +25,7 @@ Personal dotfiles for a WSL2/Ubuntu environment, managed with [GNU Stow](https:/
 
 - **Adding a tool's config dir:** `.config/` is an allowlist in `.gitignore`. Add `!/.config/<dir>/` or git ignores it.
 - **Adding a tool's bin dir to PATH:** add it to `.config/shell/paths`; bash and fish both read it.
+- **Stow:** `.stowrc` sets `--no-folding`, so only tracked files are linked and app state stays in the real `~/.config`, outside the repo.
 - **Fish colours:** `.config/fish/themes/nord.theme`.
 
 ## Quick start

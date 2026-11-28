@@ -4,3 +4,4 @@
 ^/\.gitignore$
 ^/\.claude$
 ^/\.stow-local-ignore$
+^/\.stowrc$
