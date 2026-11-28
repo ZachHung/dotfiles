@@ -42,8 +42,10 @@ if [ -d "$FNM_PATH" ]; then
 fi
 
 # Toolchain PATH, shared with fish (~/.config/shell/paths)
+pre=""  # build in file order, then prepend once, so the first line wins (same as fish_add_path)
 while read -r d; do
     case "$d" in ''|'#'*) continue ;; esac
-    case ":$PATH:" in *":$HOME/$d:"*) ;; *) PATH="$HOME/$d:$PATH" ;; esac
+    case ":$PATH:" in *":$HOME/$d:"*) ;; *) pre="$pre$HOME/$d:" ;; esac
 done < "$HOME/.config/shell/paths"
-export PATH PNPM_HOME="$HOME/.pnpm"
+export PATH="$pre$PATH" PNPM_HOME="$HOME/.pnpm"
+unset pre d

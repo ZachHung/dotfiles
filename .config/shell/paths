@@ -1,5 +1,7 @@
-# Toolchain bin dirs, relative to $HOME, one per line. Read by .bashrc and fish/config.fish.
+# Toolchain bin dirs, relative to $HOME, one per line, highest priority first.
+# Read by .bashrc and fish/config.fish.
 # fnm is not here: it needs `fnm env`, see fish/conf.d/fnm.fish and .bashrc.
 .local/bin
+.pnpm/bin
 .pnpm
 .bun/bin
