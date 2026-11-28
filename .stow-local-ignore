@@ -1,0 +1,6 @@
+^/install\.sh$
+^/README.*
+^/\.git$
+^/\.gitignore$
+^/\.claude$
+^/\.stow-local-ignore$

@@ -1,21 +1,29 @@
-.config/configstore
-.config/fish/fish_variables
-.config/JetBrains
-.config/tabtab
 .yarnrc
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ~/.config is one stow-folded symlink into this repo, so every app writes here.
+# Allowlist: only the configs below are tracked; new apps are ignored by default.
+/.config/*
+!/.config/bat/
+!/.config/Code/
+!/.config/dconf/
+!/.config/fastfetch/
+!/.config/fish/
+!/.config/gh/
+!/.config/git/
+!/.config/github-copilot/
+!/.config/htop/
+!/.config/ranger/
 
 # Fisher-managed plugin files: restored by `fisher update` from fish_plugins
 .config/fish/functions/
 .config/fish/completions/
 .config/fish/conf.d/*
 !.config/fish/conf.d/fnm.fish
+# Universal vars + fish's temp files (fish_variablesXXXX)
+.config/fish/fish_variables*
 
-# Secrets and machine state
+# Secrets
 .config/gh/hosts.yml
-.config/turborepo/
-.config/wslu/
-.config/ponytail/
-.config/fontforge/
