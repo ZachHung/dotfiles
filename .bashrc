@@ -41,13 +41,11 @@ if [ -d "$FNM_PATH" ]; then
     eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell bash)"
 fi
 
-# pnpm
-export PNPM_HOME="$HOME/.pnpm"
-case ":$PATH:" in
-    *":$PNPM_HOME:"*) ;;
-    *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+# Toolchain PATH, shared with fish (~/.config/shell/paths)
+pre=""  # build in file order, then prepend once, so the first line wins (same as fish_add_path)
+while read -r d; do
+    case "$d" in ''|'#'*) continue ;; esac
+    case ":$PATH:" in *":$HOME/$d:"*) ;; *) pre="$pre$HOME/$d:" ;; esac
+done < "$HOME/.config/shell/paths"
+export PATH="$pre$PATH" PNPM_HOME="$HOME/.pnpm"
+unset pre d

@@ -2,6 +2,7 @@
 set -euo pipefail
 
 need() { command -v "$1" &>/dev/null; }
+ARCH=$(dpkg --print-architecture)  # amd64 / arm64, matches the .deb asset names
 
 sudo apt-get update -qq
 
@@ -51,7 +52,7 @@ if ! need delta; then
     DELTA_VER=$(curl -s https://api.github.com/repos/dandavison/delta/releases/latest \
         | grep '"tag_name"' | cut -d'"' -f4)
     wget -qO /tmp/git-delta.deb \
-        "https://github.com/dandavison/delta/releases/download/${DELTA_VER}/git-delta_${DELTA_VER}_amd64.deb"
+        "https://github.com/dandavison/delta/releases/download/${DELTA_VER}/git-delta_${DELTA_VER}_${ARCH}.deb"
     sudo dpkg -i /tmp/git-delta.deb
     rm /tmp/git-delta.deb
 fi
@@ -61,9 +62,20 @@ if ! need vivid; then
     VIVID_VER=$(curl -s https://api.github.com/repos/sharkdp/vivid/releases/latest \
         | grep '"tag_name"' | cut -d'"' -f4 | tr -d v)
     wget -qO /tmp/vivid.deb \
-        "https://github.com/sharkdp/vivid/releases/download/v${VIVID_VER}/vivid_${VIVID_VER}_amd64.deb"
+        "https://github.com/sharkdp/vivid/releases/download/v${VIVID_VER}/vivid_${VIVID_VER}_${ARCH}.deb"
     sudo dpkg -i /tmp/vivid.deb
     rm /tmp/vivid.deb
+fi
+
+# gh (GitHub CLI; .gitconfig uses it as the GitHub credential helper)
+if ! need gh; then
+    sudo mkdir -p -m 755 /etc/apt/keyrings
+    wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+        | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null
+    sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+    echo "deb [arch=${ARCH} signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+        | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+    sudo apt-get update -qq && sudo apt-get install -y gh
 fi
 
 # fnm (Node version manager) + LTS node
@@ -74,7 +86,7 @@ fi
 
 # pnpm
 if ! need pnpm; then
-    curl -fsSL https://get.pnpm.io/install.sh | sh -
+    curl -fsSL https://get.pnpm.io/install.sh | PNPM_NO_MODIFY_PATH=1 sh -  # PATH comes from .config/shell/paths
 fi
 
 # bun
