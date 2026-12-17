@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd "$(dirname "$0")"  # stow links the current directory
 
 need() { command -v "$1" &>/dev/null; }
 ARCH=$(dpkg --print-architecture)  # amd64 / arm64, matches the .deb asset names
@@ -13,6 +14,7 @@ sudo apt-get install -y \
     git \
     curl \
     wget \
+    unzip \
     fzf \
     ripgrep \
     zsh  # kept for compatibility; fish is primary
@@ -86,7 +88,7 @@ fi
 
 # pnpm
 if ! need pnpm; then
-    curl -fsSL https://get.pnpm.io/install.sh | PNPM_NO_MODIFY_PATH=1 sh -  # PATH comes from .config/shell/paths
+    curl -fsSL https://get.pnpm.io/install.sh | PNPM_HOME="$HOME/.pnpm" PNPM_NO_MODIFY_PATH=1 sh -  # PATH comes from .config/shell/paths
 fi
 
 # bun
@@ -100,7 +102,10 @@ if ! need fastfetch; then
     sudo apt-get update -qq && sudo apt-get install -y fastfetch
 fi
 
-# Symlink dotfiles
+# Symlink dotfiles (stow aborts on a real ~/.bashrc, which Ubuntu ships)
+if [ -f "$HOME/.bashrc" ] && [ ! -L "$HOME/.bashrc" ]; then
+    mv --backup=numbered "$HOME/.bashrc" "$HOME/.bashrc.bak"
+fi
 stow --restow --target="$HOME" .
 
 # Git identity, kept out of this public repo

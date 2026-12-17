@@ -28,12 +28,6 @@ alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
 
-# WSL: add Windows host to /etc/hosts
-export winhost=$(awk '/nameserver/ { print $2; exit }' /etc/resolv.conf)
-if [ -n "$winhost" ] && ! grep -qP "\bwinhost\b" /etc/hosts; then
-    printf "%s\twinhost\n" "$winhost" | sudo tee -a /etc/hosts > /dev/null
-fi
-
 # fnm (Node versions)
 FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
