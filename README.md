@@ -48,6 +48,7 @@ cd ~/dotfiles
 If you'd rather install tools yourself and just want the symlinks:
 
 ```bash
+mv ~/.bashrc ~/.bashrc.bak  # first time only: stow will not replace a real file
 cd ~/dotfiles
 stow .
 ```

@@ -14,7 +14,7 @@
 	brd = branch -d
 	st = status
 	aa = add -A .
-	unstage = reset --soft HEAD^
+	unstage = restore --staged
 	cm = commit -m
 	amend = commit --amend -m
 	fix = commit --fixup
